@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-night: #05060d;
+  --color-parchment: #f4ead2;
+  --color-gold-100: #fff3cf;
+  --color-gold-200: #ffe2a6;
+  --color-gold-300: #e6c98a;
+  --color-gold-400: #f1c46a;
+
+  /*
+    Intro timeline (s):
+    0.0  stars
+    0.8  light leaks around the edges of the stone
+    2.4  earthquake
+    3.2  the stone rolls away
+    3.6  the tomb lights up
+    4.8  light burst and rays
+    6.2  title, subtitle, verse and button
+  */
+  --animate-stars: fade-in 2s ease-out both;
+  --animate-dawn: fade-in 6s ease-in 3s both;
+  --animate-twinkle: twinkle 3.5s ease-in-out infinite;
+  --animate-halo: halo 4s ease-in-out 0.8s both;
+  --animate-quake: quake 0.9s linear 2.4s both;
+  /* 350 travel / 172 radius ≈ 1.17 rad ≈ 117° of rotation */
+  --animate-roll: roll 3.2s cubic-bezier(0.55, 0, 0.3, 1) 3.2s both;
+  --animate-tomb-light: fade-in 2.6s ease-in 3.6s both;
+  --animate-burst: burst 3s ease-out 4.8s both;
+  --animate-rays-in: rays-in 3s ease-out 4.8s both;
+  --animate-spin-slow: spin 120s linear infinite;
+  --animate-flash: flash 2.4s ease-out 5s both;
+  --animate-title: rise 2s ease-out 6.2s both;
+  --animate-subtitle: rise 2s ease-out 6.9s both;
+  --animate-verse: rise 2s ease-out 7.6s both;
+  --animate-enter: rise 1.6s ease-out 8.4s both;
+
+  /* Section: birth prophecy */
+  --animate-star-pulse: star-pulse 4s ease-in-out infinite;
+  --animate-walk: walk 1.8s ease-in-out infinite;
+
+  /* Section: John the Baptist */
+  --animate-hover: hover 5s ease-in-out infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes halo {
+    0% { opacity: 0; transform: scale(0.9); }
+    60% { opacity: 0.9; transform: scale(1.05); }
+    100% { opacity: 0.55; transform: scale(1.15); }
+  }
+  @keyframes quake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-4px, 2px); }
+    20% { transform: translate(5px, -2px); }
+    30% { transform: translate(-6px, 1px); }
+    40% { transform: translate(5px, 3px); }
+    50% { transform: translate(-4px, -2px); }
+    60% { transform: translate(3px, 2px); }
+    70% { transform: translate(-2px, -1px); }
+    85% { transform: translate(1px, 1px); }
+  }
+  @keyframes roll {
+    from { transform: translateX(0) rotate(0deg); }
+    to { transform: translateX(350px) rotate(117deg); }
+  }
+  @keyframes burst {
+    0% { opacity: 0; transform: scale(0.2); }
+    35% { opacity: 1; }
+    100% { opacity: 0.6; transform: scale(1); }
+  }
+  @keyframes rays-in {
+    from { opacity: 0; }
+    to { opacity: 0.45; }
+  }
+  @keyframes flash {
+    0% { opacity: 0; }
+    25% { opacity: 0.55; }
+    100% { opacity: 0; }
+  }
+  @keyframes star-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+  }
+  @keyframes walk {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes hover {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-night font-serif text-parchment antialiased;
+  }
+}
