@@ -190,7 +190,7 @@ export default function JohnTheBaptist() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-night" />
       </div>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         {/* The voice in the wilderness */}
         <div>
           <Reveal>
@@ -207,7 +207,7 @@ export default function JohnTheBaptist() {
 
         {/* The one who comes after */}
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#141a3d] to-[#0a0c1f] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#141a3d] to-[#0a0c1f] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -top-16 -left-16 size-56 rounded-full bg-gold-200/10 blur-3xl" />
             <VerseHeading>Este es el que ha de venir tras mí</VerseHeading>
             <Scripture passage={JOHN_1_26_27} className="text-center" />
@@ -222,9 +222,9 @@ export default function JohnTheBaptist() {
       </div>
 
       {/* The proclamation: Behold the Lamb of God */}
-      <Proclamation className="mt-28" lead={LAMB_LEAD} quote={LAMB_QUOTE} cite={JOHN_1_29.ref} />
+      <Proclamation className="mt-20 md:mt-28" lead={LAMB_LEAD} quote={LAMB_QUOTE} cite={JOHN_1_29.ref} />
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-24 pb-32 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-16 md:pt-24 pb-20 md:pb-32 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         {/* John's testimony */}
         <Reveal>
           <VerseHeading>Este es el Hijo de Dios</VerseHeading>

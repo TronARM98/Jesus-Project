@@ -184,7 +184,7 @@ export default function Ascension() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-night" />
       </Reveal>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         <Reveal>
           <VerseHeading>Era llevado arriba al cielo</VerseHeading>
           <Scripture passage={LUKE_24_50_53} />
@@ -197,11 +197,11 @@ export default function Ascension() {
       </div>
 
       {/* The promise given at the ascension */}
-      <Proclamation className="mt-28" lead={RETURN_LEAD} quote={RETURN_QUOTE} cite={ACTS_1_11.ref} size="md" />
+      <Proclamation className="mt-20 md:mt-28" lead={RETURN_LEAD} quote={RETURN_QUOTE} cite={ACTS_1_11.ref} size="md" />
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-28 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-20 md:pt-28 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#1d2a4a] to-[#0a0c1f] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#1d2a4a] to-[#0a0c1f] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-gold-200/15 blur-3xl" />
             <VerseHeading>Vendré otra vez</VerseHeading>
             <Scripture passage={JOHN_14_1_3} className="text-center" />
@@ -230,7 +230,7 @@ export default function Ascension() {
         </Reveal>
 
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#1d2a4a] to-[#0a0c1f] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#1d2a4a] to-[#0a0c1f] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -bottom-16 -left-16 size-56 rounded-full bg-gold-200/15 blur-3xl" />
             <VerseHeading>Yo soy Alpha y Omega</VerseHeading>
             <Scripture passage={REVELATION_22_12_13} className="text-center" />
@@ -238,7 +238,7 @@ export default function Ascension() {
         </Reveal>
       </div>
 
-      <Proclamation className="mt-28 mb-32" lead={COMING_LEAD} quote={COMING_QUOTE} cite={REVELATION_22_20.ref} />
+      <Proclamation className="mt-20 md:mt-28 mb-20 md:mb-32" lead={COMING_LEAD} quote={COMING_QUOTE} cite={REVELATION_22_20.ref} />
     </section>
   )
 }

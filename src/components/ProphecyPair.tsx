@@ -20,7 +20,7 @@ export default function ProphecyPair({
   return (
     <div className={`relative grid gap-6 md:grid-cols-2 ${className}`}>
       <Reveal className="h-full">
-        <article className="flex h-full flex-col gap-6 rounded-3xl border border-gold-300/25 bg-white/[0.03] p-7">
+        <article className="flex h-full flex-col gap-6 rounded-3xl border border-gold-300/25 bg-white/[0.03] p-5 sm:p-7">
           <p className="m-0 font-display text-xs tracking-[0.35em] text-gold-300/80 uppercase">Profecía</p>
           {prophecy.map((p) => (
             <Scripture key={p.ref} passage={p} numbers={false} />
@@ -28,7 +28,7 @@ export default function ProphecyPair({
         </article>
       </Reveal>
       <Reveal className="h-full" delay={200}>
-        <article className="flex h-full flex-col gap-6 rounded-3xl border border-gold-300/40 bg-gold-200/[0.06] p-7 shadow-[0_0_40px_rgb(255_210_120/0.08)]">
+        <article className="flex h-full flex-col gap-6 rounded-3xl border border-gold-300/40 bg-gold-200/[0.06] p-5 sm:p-7 shadow-[0_0_40px_rgb(255_210_120/0.08)]">
           <p className="m-0 font-display text-xs tracking-[0.35em] text-gold-300/80 uppercase">{fulfillmentLabel}</p>
           {fulfillment.map((p) => (
             <Scripture key={p.ref} passage={p} numbers={fulfillment.length > 1 || p.verses.length > 1} />

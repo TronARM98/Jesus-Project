@@ -150,7 +150,7 @@ function BethlehemScene() {
 
 function Gift({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-gold-300/20 bg-white/[0.03] px-4 py-6">
+    <div className="flex flex-col items-center gap-3 rounded-2xl border border-gold-300/20 bg-white/[0.03] px-2 py-6 sm:px-4">
       <svg
         viewBox="0 0 48 48"
         className="size-12 fill-none stroke-gold-300"
@@ -161,7 +161,7 @@ function Gift({ name, children }: { name: string; children: ReactNode }) {
       >
         {children}
       </svg>
-      <span className="font-display text-sm tracking-[0.3em] text-gold-200 uppercase">{name}</span>
+      <span className="font-display text-xs tracking-[0.18em] text-gold-200 uppercase sm:text-sm sm:tracking-[0.3em]">{name}</span>
     </div>
   )
 }
@@ -182,20 +182,20 @@ export default function BirthProphecy() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-night" />
       </div>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-12 pb-32 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-12 pb-20 md:pb-32 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         {/* The wise men */}
         <Reveal>
           <VerseHeading>Su estrella hemos visto en el oriente</VerseHeading>
           <Scripture
             passage={MATTHEW_2_1_2}
-            className="text-center text-[1.15em] italic [&_p]:first-letter:float-left [&_p]:first-letter:mr-2 [&_p]:first-letter:font-display [&_p]:first-letter:text-[3.2em] [&_p]:first-letter:leading-[0.85] [&_p]:first-letter:text-gold-200 [&_p]:first-letter:not-italic"
+            className="text-left text-[1.15em] sm:text-center italic [&_p]:first-letter:float-left [&_p]:first-letter:mr-2 [&_p]:first-letter:font-display [&_p]:first-letter:text-[3.2em] [&_p]:first-letter:leading-[0.85] [&_p]:first-letter:text-gold-200 [&_p]:first-letter:not-italic"
             numbers={false}
           />
         </Reveal>
 
         {/* The prophesied star */}
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#141a3d] to-[#0a0c1f] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#141a3d] to-[#0a0c1f] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-gold-200/10 blur-3xl" />
             <VerseHeading>Saldrá Estrella de Jacob</VerseHeading>
             <Scripture passage={NUMBERS_24_17} className="text-center" numbers={false} />
@@ -262,12 +262,12 @@ export default function BirthProphecy() {
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal className="h-full">
-              <article className="h-full rounded-3xl border border-gold-300/20 bg-white/[0.03] p-7">
+              <article className="h-full rounded-3xl border border-gold-300/20 bg-white/[0.03] p-5 sm:p-7">
                 <Scripture passage={ISAIAH_7_14} numbers={false} />
               </article>
             </Reveal>
             <Reveal className="h-full" delay={200}>
-              <article className="h-full rounded-3xl border border-gold-300/20 bg-white/[0.03] p-7">
+              <article className="h-full rounded-3xl border border-gold-300/20 bg-white/[0.03] p-5 sm:p-7">
                 <Scripture passage={ISAIAH_9_6} numbers={false} />
               </article>
             </Reveal>

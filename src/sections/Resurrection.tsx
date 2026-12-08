@@ -159,7 +159,7 @@ export default function Resurrection() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-night" />
       </Reveal>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         {/* The empty tomb */}
         <Reveal>
           <VerseHeading>No está aquí; porque ha resucitado</VerseHeading>
@@ -172,7 +172,7 @@ export default function Resurrection() {
         </Reveal>
 
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#2a1f3a] to-[#0d0c1c] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#2a1f3a] to-[#0d0c1c] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-gold-200/15 blur-3xl" />
             <VerseHeading>¡Rabboni!</VerseHeading>
             <Scripture passage={JOHN_20_14_16} className="text-center" />
@@ -185,7 +185,7 @@ export default function Resurrection() {
         </Reveal>
 
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#2a1f3a] to-[#0d0c1c] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/25 bg-linear-to-br from-[#2a1f3a] to-[#0d0c1c] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -bottom-16 -left-16 size-56 rounded-full bg-gold-200/15 blur-3xl" />
             <VerseHeading>¡Señor mío, y Dios mío!</VerseHeading>
             <Scripture passage={JOHN_20_26_29} className="text-center" />
@@ -210,7 +210,7 @@ export default function Resurrection() {
         </Reveal>
       </div>
 
-      <Proclamation className="mt-28 mb-32" lead={LIFE_LEAD} quote={LIFE_QUOTE} cite="Juan 11:25" />
+      <Proclamation className="mt-20 md:mt-28 mb-20 md:mb-32" lead={LIFE_LEAD} quote={LIFE_QUOTE} cite="Juan 11:25" />
     </section>
   )
 }

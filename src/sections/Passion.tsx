@@ -153,10 +153,10 @@ export default function Passion() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-night" />
       </div>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         {/* The suffering servant */}
         <Reveal>
-          <div className="rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#1a1018] to-[#0a0a12] p-8 sm:p-10">
+          <div className="rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#1a1018] to-[#0a0a12] px-5 py-8 sm:p-10">
             <VerseHeading>Varón de dolores</VerseHeading>
             <Scripture passage={ISAIAH_53_3_7} className="text-center italic" />
           </div>
@@ -204,7 +204,7 @@ export default function Passion() {
       </div>
 
       {/* The seven sayings */}
-      <div className="mx-auto max-w-4xl px-4 pt-28">
+      <div className="mx-auto max-w-4xl px-4 pt-20 md:pt-28">
         <Reveal>
           <VerseHeading>Las siete palabras</VerseHeading>
         </Reveal>
@@ -223,7 +223,7 @@ export default function Passion() {
                   </p>
                   <Scripture
                     passage={s.passage}
-                    className="mt-5 text-[clamp(1rem,1.9vw,1.15rem)] leading-relaxed text-parchment/70"
+                    className="mt-5 text-[clamp(1.05rem,1.9vw,1.15rem)] leading-relaxed text-parchment/80"
                   />
                 </div>
               </Reveal>
@@ -232,7 +232,7 @@ export default function Passion() {
         </ol>
       </div>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-28 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-20 md:pt-28 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         <Reveal>
           <VerseHeading>Verdaderamente Hijo de Dios era éste</VerseHeading>
           <div className="flex flex-col gap-6">
@@ -247,7 +247,7 @@ export default function Passion() {
         </Reveal>
       </div>
 
-      <Proclamation className="mt-28 mb-32" quote={JOHN_3_16.verses[0].t} cite={JOHN_3_16.ref} size="md" />
+      <Proclamation className="mt-20 md:mt-28 mb-20 md:mb-32" quote={JOHN_3_16.verses[0].t} cite={JOHN_3_16.ref} size="md" />
     </section>
   )
 }

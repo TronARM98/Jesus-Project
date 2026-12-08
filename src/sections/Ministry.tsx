@@ -126,7 +126,7 @@ const MIRACLES: Miracle[] = [
 function MiracleCard({ miracle, index }: { miracle: Miracle; index: number }) {
   return (
     <Reveal className="h-full" delay={(index % 2) * 150}>
-      <article className="flex h-full flex-col gap-4 rounded-3xl border border-gold-300/20 bg-white/[0.03] p-6 transition hover:border-gold-300/45 hover:bg-gold-200/[0.05] md:p-7">
+      <article className="flex h-full flex-col gap-4 rounded-3xl border border-gold-300/20 bg-white/[0.03] p-5 transition hover:border-gold-300/45 hover:bg-gold-200/[0.05] md:p-7">
         <div className="flex items-center gap-4">
           <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-gold-300/30 bg-night">
             <svg
@@ -349,7 +349,7 @@ export default function Ministry() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-night" />
       </div>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
+      <div className="mx-auto flex max-w-3xl flex-col gap-16 md:gap-24 px-4 pt-12 text-[clamp(1.15rem,2.2vw,1.35rem)] leading-relaxed">
         {/* Summary of the ministry */}
         <Reveal>
           <VerseHeading>Predicando el evangelio del reino</VerseHeading>
@@ -372,7 +372,7 @@ export default function Ministry() {
 
         {/* His teaching */}
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#141a3d] to-[#0a0c1f] p-8 sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-gold-300/20 bg-linear-to-br from-[#141a3d] to-[#0a0c1f] px-5 py-8 sm:p-10">
             <div className="pointer-events-none absolute -right-16 -bottom-16 size-56 rounded-full bg-gold-200/10 blur-3xl" />
             <VerseHeading>Como quien tiene autoridad</VerseHeading>
             <Scripture passage={MATTHEW_7_28_29} className="text-center" />
@@ -389,7 +389,7 @@ export default function Ministry() {
       </div>
 
       {/* Miracles */}
-      <div className="mx-auto max-w-5xl px-4 pt-24 text-[clamp(1.1rem,2vw,1.25rem)] leading-relaxed">
+      <div className="mx-auto max-w-5xl px-4 pt-16 md:pt-24 text-[clamp(1.1rem,2vw,1.25rem)] leading-relaxed">
         <Reveal>
           <VerseHeading>Señales</VerseHeading>
         </Reveal>
@@ -402,7 +402,7 @@ export default function Ministry() {
 
       {/* Why they were written */}
       <Proclamation
-        className="mt-28 mb-32"
+        className="mt-20 md:mt-28 mb-20 md:mb-32"
         lead={JOHN_20_30_31.verses[0].t}
         quote={JOHN_20_30_31.verses[1].t}
         cite={JOHN_20_30_31.ref}

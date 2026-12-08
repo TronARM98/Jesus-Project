@@ -2,10 +2,10 @@ import { SECTIONS } from '../data/sections'
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-gold-300/20 bg-[#04050b] px-4 pt-20 pb-10">
+    <footer className="relative border-t border-gold-300/20 bg-[#04050b] px-4 pt-14 pb-10 md:pt-20">
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold-300/60 to-transparent" />
 
-      <div className="mx-auto grid max-w-5xl gap-14 md:grid-cols-[1fr_1.4fr]">
+      <div className="mx-auto grid max-w-5xl gap-10 md:gap-14 md:grid-cols-[1fr_1.4fr]">
         {/* Title */}
         <div className="text-center md:text-left">
           <a href="#top" className="inline-block no-underline">
@@ -38,7 +38,7 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="mx-auto mt-16 flex max-w-5xl flex-col items-center gap-4 border-t border-gold-300/10 pt-8 text-center text-sm text-parchment/50 sm:flex-row sm:justify-between sm:text-left">
+      <div className="mx-auto mt-12 md:mt-16 flex max-w-5xl flex-col items-center gap-4 border-t border-gold-300/10 pt-8 text-center text-sm text-parchment/50 sm:flex-row sm:justify-between sm:text-left">
         <p className="m-0">Textos bíblicos: Reina-Valera 1909 (dominio público).</p>
         <a
           href="#top"

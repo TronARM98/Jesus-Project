@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import Reveal from '../components/Reveal'
 import Scripture from '../components/Scripture'
 import SectionHeader from '../components/SectionHeader'
@@ -77,33 +78,49 @@ const PLACES: Place[] = [
 const COAST =
   'M560 0 L1000 0 L1000 700 L0 700 L0 470 C80 455 160 470 230 462 C300 455 360 440 410 420 C440 390 460 330 480 270 C500 200 525 110 560 0 Z'
 
-function PlaceMarker({ place }: { place: Place }) {
+// On narrow screens the map is scaled down a lot, so labels and badges are drawn larger.
+const SMALL_SCREEN = '(max-width: 639px)'
+const subscribeSmall = (cb: () => void) => {
+  const mq = window.matchMedia(SMALL_SCREEN)
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
+const useSmallScreen = () =>
+  useSyncExternalStore(subscribeSmall, () => window.matchMedia(SMALL_SCREEN).matches, () => false)
+
+function PlaceMarker({ place, k }: { place: Place; k: number }) {
   const dir = place.side === 'left' ? -1 : 1
-  const labelX = place.x + dir * 16
+  const labelX = place.x + dir * 16 * k
   // Badges form a centered row above or below the dot.
-  const badgeY = place.y + (place.badges === 'above' ? -28 : 28)
-  const firstBadgeX = place.x - ((place.stops.length - 1) * 26) / 2
+  const badgeY = place.y + (place.badges === 'above' ? -28 : 28) * k
+  const firstBadgeX = place.x - ((place.stops.length - 1) * 26 * k) / 2
 
   return (
     <g>
-      <circle cx={place.x} cy={place.y} r="11" fill="#ffe2a6" opacity="0.18" />
-      <circle cx={place.x} cy={place.y} r="5" fill="#ffe2a6" />
+      <circle cx={place.x} cy={place.y} r={11 * k} fill="#ffe2a6" opacity="0.18" />
+      <circle cx={place.x} cy={place.y} r={5 * k} fill="#ffe2a6" />
       <text
         x={labelX}
-        y={place.y + 6}
+        y={place.y + 6 * k}
         textAnchor={place.side === 'left' ? 'end' : 'start'}
         className="fill-parchment font-display"
-        fontSize="18"
-        letterSpacing="1.5"
+        fontSize={18 * k}
+        letterSpacing={k > 1 ? 0.5 : 1.5}
       >
         {place.name}
       </text>
       {[...place.stops].sort((a, b) => a - b).map((n, i) => {
-        const cx = firstBadgeX + i * 26
+        const cx = firstBadgeX + i * 26 * k
         return (
           <g key={n}>
-            <circle cx={cx} cy={badgeY} r="11" fill="#05060d" stroke="#e6c98a" strokeWidth="1.5" />
-            <text x={cx} y={badgeY + 5} textAnchor="middle" className="fill-gold-200 font-display" fontSize="13">
+            <circle cx={cx} cy={badgeY} r={11 * k} fill="#05060d" stroke="#e6c98a" strokeWidth={1.5 * k} />
+            <text
+              x={cx}
+              y={badgeY + 5 * k}
+              textAnchor="middle"
+              className="fill-gold-200 font-display"
+              fontSize={13 * k}
+            >
               {n}
             </text>
           </g>
@@ -114,6 +131,7 @@ function PlaceMarker({ place }: { place: Place }) {
 }
 
 function JourneyMap() {
+  const k = useSmallScreen() ? 1.6 : 1
   return (
     <svg
       viewBox="100 60 760 520"
@@ -132,7 +150,7 @@ function JourneyMap() {
             pathLength={1}
             fill="none"
             stroke="white"
-            strokeWidth="14"
+            strokeWidth={14 * k}
             className="transition-[stroke-dashoffset] duration-[5000ms] ease-in-out [stroke-dasharray:1] [stroke-dashoffset:1] in-data-visible:[stroke-dashoffset:0] motion-reduce:[stroke-dashoffset:0] motion-reduce:transition-none"
           />
         </mask>
@@ -174,14 +192,14 @@ function JourneyMap() {
         d={ROUTE}
         fill="none"
         stroke="#f1c46a"
-        strokeWidth="3.5"
+        strokeWidth={3.5 * k}
         strokeLinecap="round"
-        strokeDasharray="0.5 10"
+        strokeDasharray={`0.5 ${10 * k}`}
         mask="url(#ch-route-mask)"
       />
 
       {PLACES.map((p) => (
-        <PlaceMarker key={p.name} place={p} />
+        <PlaceMarker key={p.name} place={p} k={k} />
       ))}
     </svg>
   )
@@ -200,11 +218,11 @@ export default function Childhood() {
         </div>
       </Reveal>
 
-      <ol className="relative mx-auto mt-20 max-w-3xl list-none px-4 pb-32 text-[clamp(1.1rem,2.1vw,1.3rem)] leading-relaxed">
+      <ol className="relative mx-auto mt-20 max-w-3xl list-none px-4 pb-20 md:pb-32 text-[clamp(1.1rem,2.1vw,1.3rem)] leading-relaxed">
         {/* Timeline line */}
         <span
           aria-hidden
-          className="absolute top-0 bottom-32 left-[calc(1rem+1.25rem)] w-px bg-linear-to-b from-gold-300/60 via-gold-300/25 to-transparent md:left-[calc(1rem+1.5rem)]"
+          className="absolute top-0 bottom-20 md:bottom-32 left-[calc(1rem+1.25rem)] w-px bg-linear-to-b from-gold-300/60 via-gold-300/25 to-transparent md:left-[calc(1rem+1.5rem)]"
         />
 
         {STOPS.map((stop) => (
@@ -226,7 +244,7 @@ export default function Childhood() {
                   <Scripture key={p.ref} passage={p} />
                 ))}
                 {stop.highlight && (
-                  <div className="rounded-3xl border border-gold-300/30 bg-gold-200/[0.05] p-6 italic md:p-8">
+                  <div className="rounded-3xl border border-gold-300/30 bg-gold-200/[0.05] p-5 italic md:p-8">
                     <Scripture passage={stop.highlight} />
                   </div>
                 )}
